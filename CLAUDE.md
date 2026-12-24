@@ -4,7 +4,7 @@ JUCE 9.0.7 gain plugin (AAX, VST3, Standalone), built with CMake. The owner is l
 
 ## Commands (Windows)
 
-- Build and test: `build.cmd` (or `build.cmd Debug`)
+- Build and test: `build.cmd` (or `build.cmd Debug`). Set `NOPAUSE=1` first, or it waits for a key at the end
 - JUCE's source and docs, after the first build: `build/_deps/juce-src`. Read its `README.md` and `BREAKING_CHANGES.md` rather than relying on memory of older versions.
 
 ## Rules

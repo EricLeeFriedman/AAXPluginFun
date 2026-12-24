@@ -1,6 +1,7 @@
 @echo off
 rem Builds HelloGain with Visual Studio, then runs the audio test.
 rem Usage: build.cmd [Debug or Release]   (default: Release)
+rem The window waits for a key at the end. Set NOPAUSE=1 to skip that in scripts.
 setlocal
 cd /d "%~dp0"
 
@@ -21,18 +22,24 @@ if not exist "%CMAKEBIN%\cmake.exe" goto :no_cmake
 "%CMAKEBIN%\ctest.exe" --test-dir build -C %CONFIG% -R AudioTests --output-on-failure || goto :failed
 
 echo.
-echo Done. The plugins are in build\HelloGain_artefacts\%CONFIG%
-exit /b 0
+echo Build and audio test PASSED.
+echo To try the plugin, open:
+echo   %CD%\build\HelloGain_artefacts\%CONFIG%\Standalone\HelloGain.exe
+set "RESULT=0"
+goto :finish
 
 :no_vs
 echo Visual Studio with the "Desktop development with C++" workload was not found.
-exit /b 1
+goto :failed
 
 :no_cmake
 echo CMake was not found in "%VSDIR%". Add "C++ CMake tools for Windows" in the Visual Studio Installer.
-exit /b 1
 
 :failed
 echo.
 echo Build or test FAILED. See the messages above.
-exit /b 1
+set "RESULT=1"
+
+:finish
+if not defined CI if not defined NOPAUSE pause
+exit /b %RESULT%
