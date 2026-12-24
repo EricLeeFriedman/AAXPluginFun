@@ -21,9 +21,9 @@ endif()
 
 # Hosts identify the plugin by these two codes, so don't change them after a release.
 juce_add_plugin(HelloGain
-    COMPANY_NAME "EricLeeFriedman"
-    BUNDLE_ID com.ericleefriedman.hellogain
-    PLUGIN_MANUFACTURER_CODE Erlf
+    COMPANY_NAME "Kevin Feller"
+    BUNDLE_ID com.kevinfeller.hellogain
+    PLUGIN_MANUFACTURER_CODE Kevn
     PLUGIN_CODE Hgn1
     FORMATS ${HELLOGAIN_FORMATS}
     PRODUCT_NAME "HelloGain"
