@@ -15,14 +15,14 @@ Use `build.cmd Debug` for a build you can step through.
 
 ## Share it
 
-GitHub builds and tests the Windows version on every push to `main`. To build both Mac and Windows and publish them on the Releases page, push a version tag, or create a release with a new `v` tag on that page:
+GitHub builds and tests the Mac and Windows versions on every push to `main`. To publish them on the Releases page, push a version tag, or create a release with a new `v` tag on that page:
 
 ```
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The repo is private, so invite each tester under Settings > Collaborators. They follow [INSTALL.md](INSTALL.md).
+Testers follow [INSTALL.md](INSTALL.md).
 
 ## Where things are
 

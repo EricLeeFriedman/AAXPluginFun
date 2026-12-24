@@ -1,8 +1,7 @@
 name: Build
 
-# Pushing to main builds and tests Windows only, because Mac runners use up a private repo's
-# free minutes much faster. Version tags such as v0.1.0 build both and publish the downloads.
-# To build both without publishing, use Actions > Build > Run workflow.
+# Every push to main builds and tests Mac and Windows. Version tags such as v0.1.0 also
+# publish the downloads.
 on:
   push:
     branches: [main]
@@ -17,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.ref == 'refs/heads/main' && github.event_name == 'push' && '["windows-latest"]' || '["windows-latest", "macos-latest"]') }}
+        os: [windows-latest, macos-latest]
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     steps:

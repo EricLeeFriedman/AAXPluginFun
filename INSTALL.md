@@ -4,7 +4,7 @@ This is an unsigned test build. It needs **Pro Tools Developer**, because regula
 
 ## Download
 
-The repo is private. Accept the GitHub invitation and sign in to GitHub first, or the page shows a 404 error. Then download the zip for your computer from the [Releases page](https://github.com/EricLeeFriedman/AAXPluginFun/releases).
+Download the zip for your computer from the [Releases page](https://github.com/EricLeeFriedman/AAXPluginFun/releases).
 
 ## Mac
 
