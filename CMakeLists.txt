@@ -27,6 +27,8 @@ juce_add_plugin(HelloGain
     PLUGIN_CODE Hgn1
     FORMATS ${HELLOGAIN_FORMATS}
     PRODUCT_NAME "HelloGain"
+    MICROPHONE_PERMISSION_ENABLED TRUE # The Mac standalone app can't hear any input without this.
+    MICROPHONE_PERMISSION_TEXT "HelloGain plays your audio input back through its volume knob."
     VST3_CATEGORIES Fx Tools)
 
 target_sources(HelloGain PRIVATE

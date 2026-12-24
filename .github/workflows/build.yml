@@ -51,6 +51,7 @@ jobs:
             codesign --verify --deep --strict "$bundle"
             lipo "$bundle/Contents/MacOS/HelloGain" -verify_arch arm64 x86_64
           done
+          plutil -extract NSMicrophoneUsageDescription raw package/HelloGain-macOS/HelloGain.app/Contents/Info.plist
           cp INSTALL.md LICENSE package/HelloGain-macOS/
           ditto -c -k --keepParent package/HelloGain-macOS dist/HelloGain-macOS.zip
 

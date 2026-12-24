@@ -24,7 +24,9 @@ HelloGainProcessor::HelloGainProcessor()
 
 float HelloGainProcessor::targetGain() const
 {
-    return juce::Decibels::decibelsToGain (gainDb->load(), minDb);
+    // Apple Silicon can turn a knob at 0 dB into 0.0000009 dB, so round to the knob's 0.1 dB steps.
+    const auto db = std::round (gainDb->load() * 10.0f) / 10.0f;
+    return juce::Decibels::decibelsToGain (db, minDb);
 }
 
 void HelloGainProcessor::prepareToPlay (double sampleRate, int)
