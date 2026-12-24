@@ -15,12 +15,12 @@ Use `build.cmd Debug` for a build you can step through.
 
 ## Share it
 
-GitHub builds and tests the Mac and Windows versions on every push to `main`. To publish them on the Releases page, push a version tag, or create a release with a new `v` tag on that page:
+Every push to `main` builds and tests the Mac and Windows versions on GitHub. If both pass, it publishes a new release by itself, numbered `v0.1.1`, `v0.1.2` and so on. If either fails, nothing is published.
 
-```
-git tag v0.1.0
-git push origin v0.1.0
-```
+These links always give the newest release:
+
+- [Mac](https://github.com/EricLeeFriedman/AAXPluginFun/releases/latest/download/HelloGain-macOS.zip)
+- [Windows](https://github.com/EricLeeFriedman/AAXPluginFun/releases/latest/download/HelloGain-Windows.zip)
 
 Testers follow [INSTALL.md](INSTALL.md).
 

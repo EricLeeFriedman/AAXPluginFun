@@ -4,7 +4,7 @@ This is an unsigned test build. The plugin needs **Pro Tools Developer**, becaus
 
 ## Download
 
-Download the zip for your computer from the [Releases page](https://github.com/EricLeeFriedman/AAXPluginFun/releases).
+Get the newest build for [Mac](https://github.com/EricLeeFriedman/AAXPluginFun/releases/latest/download/HelloGain-macOS.zip) or [Windows](https://github.com/EricLeeFriedman/AAXPluginFun/releases/latest/download/HelloGain-Windows.zip).
 
 ## Mac: Pro Tools plugin
 

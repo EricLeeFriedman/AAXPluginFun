@@ -1,11 +1,10 @@
 name: Build
 
-# Every push to main builds and tests Mac and Windows. Version tags such as v0.1.0 also
-# publish the downloads.
+# Every push to main builds and tests Mac and Windows. If both pass, it publishes a release
+# numbered v0.1.<run number>.
 on:
   push:
     branches: [main]
-    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -75,7 +74,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -89,9 +88,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          NOTES: Unsigned test build for Pro Tools Developer. Regular Pro Tools won't load it. INSTALL.md in the zip has the install steps.
+          TAG: v0.1.${{ github.run_number }}
+          NOTES: >-
+            Unsigned test build. The plugin needs Pro Tools Developer, because regular Pro Tools won't load it.
+            INSTALL.md in the zip has the install steps.
         run: |
-          # The release already exists if the tag was made on GitHub's Releases page.
-          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
-            gh release create "$GITHUB_REF_NAME" --title "HelloGain $GITHUB_REF_NAME" --notes "$NOTES"
-          gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          if gh release view "$TAG" > /dev/null 2>&1; then   # A re-run of the same build.
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "HelloGain $TAG" --notes "$NOTES" --generate-notes
+          fi

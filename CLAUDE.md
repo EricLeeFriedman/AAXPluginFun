@@ -14,3 +14,4 @@ JUCE 9.0.7 gain plugin (AAX, VST3, Standalone), built with CMake. The owner is l
 - Never change the parameter ID `gain` or the plugin codes in `CMakeLists.txt`: saved sessions depend on them.
 - For any change to the audio code, add or update a check in `Tests/AudioTests.cpp` and run it. Compiling isn't proof that it sounds right.
 - Don't edit anything in `build/`.
+- Every push to `main` publishes a public release that testers download. Run `build.cmd` before you push.
