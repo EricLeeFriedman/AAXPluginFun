@@ -2,7 +2,19 @@
 
 A volume knob plugin built with JUCE 9.0.7. On Windows it builds as AAX (Pro Tools), VST3 and a standalone app.
 
-## Build
+## Build on a Mac
+
+Install Xcode and CMake, then run this in the project folder. The first run downloads JUCE.
+
+```
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel 4
+ctest --test-dir build -C Release -R AudioTests --output-on-failure
+```
+
+The app and plugins are then in `build/HelloGain_artefacts/Release`.
+
+## Build on Windows
 
 Run `build.cmd` in this folder. The first run downloads JUCE, so it takes longer. It uses Visual Studio's own CMake and finishes by running the audio test.
 
@@ -19,8 +31,8 @@ Every push to `main` builds and tests the Mac and Windows versions on GitHub. If
 
 These links always give the newest release:
 
-- [Mac](https://github.com/EricLeeFriedman/AAXPluginFun/releases/latest/download/HelloGain-macOS.zip)
-- [Windows](https://github.com/EricLeeFriedman/AAXPluginFun/releases/latest/download/HelloGain-Windows.zip)
+- [Mac](../../releases/latest/download/HelloGain-macOS.zip)
+- [Windows](../../releases/latest/download/HelloGain-Windows.zip)
 
 Testers follow [INSTALL.md](INSTALL.md).
 

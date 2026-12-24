@@ -2,9 +2,10 @@
 
 JUCE 9.0.7 gain plugin (AAX, VST3, Standalone), built with CMake. The owner is learning plugin development, so explain audio and JUCE concepts briefly when you use them.
 
-## Commands (Windows)
+## Commands
 
-- Build and test: `build.cmd` (or `build.cmd Debug`). Set `NOPAUSE=1` first, or it waits for a key at the end
+- Build and test on a Mac: the three commands under "Build on a Mac" in `README.md`
+- Build and test on Windows: `build.cmd` (or `build.cmd Debug`). Set `NOPAUSE=1` first, or it waits for a key at the end
 - JUCE's source and docs, after the first build: `build/_deps/juce-src`. Read its `README.md` and `BREAKING_CHANGES.md` rather than relying on memory of older versions.
 
 ## Rules
@@ -14,4 +15,4 @@ JUCE 9.0.7 gain plugin (AAX, VST3, Standalone), built with CMake. The owner is l
 - Never change the parameter ID `gain` or the plugin codes in `CMakeLists.txt`: saved sessions depend on them.
 - For any change to the audio code, add or update a check in `Tests/AudioTests.cpp` and run it. Compiling isn't proof that it sounds right.
 - Don't edit anything in `build/`.
-- Every push to `main` publishes a public release that testers download. Run `build.cmd` before you push.
+- Every push to `main` publishes a public release that testers download. Build and test before you push.
