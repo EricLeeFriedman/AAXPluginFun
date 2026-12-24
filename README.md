@@ -1,6 +1,6 @@
 # HelloGain
 
-A volume knob plugin built with JUCE 9.0.7. On Windows it builds as AAX (Pro Tools), VST3 and a standalone app.
+A gain and delay plugin built with JUCE 9.0.7. On Windows it builds as AAX (Pro Tools), VST3 and a standalone app.
 
 ## Build on a Mac
 
@@ -38,9 +38,9 @@ Testers follow [INSTALL.md](INSTALL.md).
 
 ## Where things are
 
-- `Source/PluginProcessor.cpp`: the audio code and the Gain parameter
-- `Source/PluginEditor.cpp`: the window and knob
-- `Tests/AudioTests.cpp`: the audio test
+- `Source/PluginProcessor.cpp`: the audio code, Gain and Delay parameters
+- `Source/PluginEditor.cpp`: the window and knobs
+- `Tests/AudioTests.cpp`: the audio tests
 
 ## License
 

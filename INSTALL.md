@@ -44,7 +44,8 @@ Get the newest build for [Mac](../../releases/latest/download/HelloGain-macOS.zi
 
 ## What to check in Pro Tools
 
-- At 0 dB, the track sounds the same with the plugin bypassed or active.
-- Turning the knob during playback changes the volume smoothly, without clicks.
-- At the bottom of the knob, the track is silent.
-- After you save, close and reopen the session, the knob is where you left it.
+- At 0 dB Gain and 0% Delay Mix, the track sounds the same with the plugin bypassed or active.
+- Turning the Gain or Delay Mix knobs during playback changes the sound smoothly, without clicks.
+- Turning up Delay Mix adds echoes spaced by Time (ms) that repeat according to Feedback (%).
+- At the bottom of the Gain knob (-60 dB), the track is silent (including any delay tail).
+- After you save, close and reopen the session, all knobs are where you left them.
