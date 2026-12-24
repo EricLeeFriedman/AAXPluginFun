@@ -12,10 +12,24 @@ public:
     void resized() override;
 
 private:
-    juce::Slider gainKnob { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
+    void setupKnob (juce::Slider& knob, juce::Label& label, const juce::String& name,
+                    const juce::String& suffix, double defaultValue);
 
-    // Links the knob to the "gain" parameter. Declared last so it is destroyed before the knob.
+    juce::Slider gainKnob { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
+    juce::Slider delayTimeKnob { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
+    juce::Slider delayFeedbackKnob { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
+    juce::Slider delayMixKnob { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
+
+    juce::Label gainLabel;
+    juce::Label delayTimeLabel;
+    juce::Label delayFeedbackLabel;
+    juce::Label delayMixLabel;
+
+    // Link each knob to its parameter. Declared last so they are destroyed before the knobs.
     juce::AudioProcessorValueTreeState::SliderAttachment gainAttachment;
+    juce::AudioProcessorValueTreeState::SliderAttachment delayTimeAttachment;
+    juce::AudioProcessorValueTreeState::SliderAttachment delayFeedbackAttachment;
+    juce::AudioProcessorValueTreeState::SliderAttachment delayMixAttachment;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HelloGainEditor)
 };

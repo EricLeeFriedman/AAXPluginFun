@@ -1,9 +1,11 @@
 name: Build
 
-# Every push to main builds and tests Mac and Windows. If both pass, it publishes a release
+# Every push to main builds and tests macOS. If it passes, it publishes a release
 # numbered v0.1.<run number>.
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -12,34 +14,21 @@ permissions:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    name: ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    name: macOS
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build and test (Windows)
-        if: runner.os == 'Windows'
-        shell: cmd
-        run: build.cmd Release
-
       - name: Configure (macOS, Apple Silicon and Intel)
-        if: runner.os == 'macOS'
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
 
       - name: Build (macOS)
-        if: runner.os == 'macOS'
         run: cmake --build build --config Release --parallel 4
 
       - name: Audio test (macOS)
-        if: runner.os == 'macOS'
         run: ctest --test-dir build -C Release -R AudioTests --output-on-failure
 
       - name: Package (macOS)
-        if: runner.os == 'macOS'
         run: |
           mkdir -p package/HelloGain-macOS dist
           cp -R build/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin package/HelloGain-macOS/
@@ -54,27 +43,14 @@ jobs:
           cp INSTALL.md LICENSE package/HelloGain-macOS/
           ditto -c -k --keepParent package/HelloGain-macOS dist/HelloGain-macOS.zip
 
-      - name: Package (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          New-Item -ItemType Directory package/HelloGain-Windows, dist | Out-Null
-          Copy-Item -Recurse build/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin package/HelloGain-Windows/
-          Copy-Item -Recurse build/HelloGain_artefacts/Release/VST3/HelloGain.vst3 package/HelloGain-Windows/
-          Copy-Item build/HelloGain_artefacts/Release/Standalone/HelloGain.exe package/HelloGain-Windows/
-          if (-not (Test-Path package/HelloGain-Windows/HelloGain.aaxplugin/Contents/x64/HelloGain.aaxplugin)) { throw 'AAX binary is missing' }
-          Copy-Item INSTALL.md, LICENSE package/HelloGain-Windows/
-          Compress-Archive package/HelloGain-Windows dist/HelloGain-Windows.zip
-
       - uses: actions/upload-artifact@v7
         with:
-          name: HelloGain-${{ runner.os }}
+          name: HelloGain-macOS
           path: dist/*.zip
           if-no-files-found: error
 
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

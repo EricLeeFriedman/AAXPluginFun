@@ -1,46 +1,39 @@
 # HelloGain
 
-A volume knob plugin built with JUCE 9.0.7. On Windows it builds as AAX (Pro Tools), VST3 and a standalone app.
+A gain and delay plugin built with JUCE 9.0.7. On macOS it builds as AAX (Pro Tools), VST3 and a standalone app.
 
-## Build on a Mac
+## Build
 
 Install Xcode and CMake, then run this in the project folder. The first run downloads JUCE.
 
-```
+```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --parallel 4
 ctest --test-dir build -C Release -R AudioTests --output-on-failure
 ```
 
-The app and plugins are then in `build/HelloGain_artefacts/Release`.
-
-## Build on Windows
-
-Run `build.cmd` in this folder. The first run downloads JUCE, so it takes longer. It uses Visual Studio's own CMake and finishes by running the audio test.
-
-Use `build.cmd Debug` for a build you can step through.
+The app and plugins are then in `build/HelloGain_artefacts/Release`. Use `-DCMAKE_BUILD_TYPE=Debug` for a build you can step through.
 
 ## Try it
 
-- **Without Pro Tools:** run `build\HelloGain_artefacts\Release\Standalone\HelloGain.exe`. It mutes its input at first to prevent feedback, so use headphones before you unmute it.
-- **In Pro Tools Developer:** copy `build\HelloGain_artefacts\Release\AAX\HelloGain.aaxplugin` (a folder) to `C:\Program Files\Common Files\Avid\Audio\Plug-Ins`. Windows asks for administrator permission. Regular Pro Tools won't load it, because it is unsigned.
+- **Without Pro Tools:** open `build/HelloGain_artefacts/Release/Standalone/HelloGain.app`. It mutes its input at first to prevent feedback, so use headphones before you unmute it.
+- **In Pro Tools Developer:** copy `build/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin` to `/Library/Application Support/Avid/Audio/Plug-Ins`. Regular Pro Tools won't load it, because it is unsigned.
 
 ## Share it
 
-Every push to `main` builds and tests the Mac and Windows versions on GitHub. If both pass, it publishes a new release by itself, numbered `v0.1.1`, `v0.1.2` and so on. If either fails, nothing is published.
+Every push to `main` builds and tests the macOS version on GitHub. If it passes, it publishes a new release by itself, numbered `v0.1.1`, `v0.1.2` and so on. If it fails, nothing is published.
 
-These links always give the newest release:
+This link always gives the newest release:
 
 - [Mac](../../releases/latest/download/HelloGain-macOS.zip)
-- [Windows](../../releases/latest/download/HelloGain-Windows.zip)
 
 Testers follow [INSTALL.md](INSTALL.md).
 
 ## Where things are
 
-- `Source/PluginProcessor.cpp`: the audio code and the Gain parameter
-- `Source/PluginEditor.cpp`: the window and knob
-- `Tests/AudioTests.cpp`: the audio test
+- `Source/PluginProcessor.cpp`: the audio code, Gain and Delay parameters
+- `Source/PluginEditor.cpp`: the window and knobs
+- `Tests/AudioTests.cpp`: the audio tests
 
 ## License
 
