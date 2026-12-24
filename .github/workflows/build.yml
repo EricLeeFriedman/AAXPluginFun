@@ -42,9 +42,9 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           mkdir -p package/HelloGain-macOS dist
-          cp -R build/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin package/HelloGain-macOS/
-          cp -R build/HelloGain_artefacts/Release/VST3/HelloGain.vst3 package/HelloGain-macOS/
-          cp -R build/HelloGain_artefacts/Release/Standalone/HelloGain.app package/HelloGain-macOS/
+          cp -R build/HelloGain/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin package/HelloGain-macOS/
+          cp -R build/HelloGain/HelloGain_artefacts/Release/VST3/HelloGain.vst3 package/HelloGain-macOS/
+          cp -R build/HelloGain/HelloGain_artefacts/Release/Standalone/HelloGain.app package/HelloGain-macOS/
           for bundle in package/HelloGain-macOS/*; do
             codesign --force --deep --sign - "$bundle"   # Local signature only: not Apple or PACE signing.
             codesign --verify --deep --strict "$bundle"
@@ -60,9 +60,9 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory package/HelloGain-Windows, dist | Out-Null
-          Copy-Item -Recurse build/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin package/HelloGain-Windows/
-          Copy-Item -Recurse build/HelloGain_artefacts/Release/VST3/HelloGain.vst3 package/HelloGain-Windows/
-          Copy-Item build/HelloGain_artefacts/Release/Standalone/HelloGain.exe package/HelloGain-Windows/
+          Copy-Item -Recurse build/HelloGain/HelloGain_artefacts/Release/AAX/HelloGain.aaxplugin package/HelloGain-Windows/
+          Copy-Item -Recurse build/HelloGain/HelloGain_artefacts/Release/VST3/HelloGain.vst3 package/HelloGain-Windows/
+          Copy-Item build/HelloGain/HelloGain_artefacts/Release/Standalone/HelloGain.exe package/HelloGain-Windows/
           if (-not (Test-Path package/HelloGain-Windows/HelloGain.aaxplugin/Contents/x64/HelloGain.aaxplugin)) { throw 'AAX binary is missing' }
           Copy-Item INSTALL.md, LICENSE package/HelloGain-Windows/
           Compress-Archive package/HelloGain-Windows dist/HelloGain-Windows.zip

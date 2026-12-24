@@ -24,7 +24,7 @@ if not exist "%CMAKEBIN%\cmake.exe" goto :no_cmake
 echo.
 echo Build and audio test PASSED.
 echo To try the plugin, open:
-echo   %CD%\build\HelloGain_artefacts\%CONFIG%\Standalone\HelloGain.exe
+echo   %CD%\build\HelloGain\HelloGain_artefacts\%CONFIG%\Standalone\HelloGain.exe
 echo Its window can take 5 to 10 seconds to appear.
 echo HelloGainTests.exe is only the audio test. It closes by itself.
 set "RESULT=0"

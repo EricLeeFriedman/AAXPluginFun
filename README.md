@@ -12,7 +12,7 @@ cmake --build build --config Release --parallel 4
 ctest --test-dir build -C Release -R AudioTests --output-on-failure
 ```
 
-The app and plugins are then in `build/HelloGain_artefacts/Release`.
+The app and plugins are then in `build/HelloGain/HelloGain_artefacts/Release`.
 
 ## Build on Windows
 
@@ -22,8 +22,8 @@ Use `build.cmd Debug` for a build you can step through.
 
 ## Try it
 
-- **Without Pro Tools:** run `build\HelloGain_artefacts\Release\Standalone\HelloGain.exe`. It mutes its input at first to prevent feedback, so use headphones before you unmute it.
-- **In Pro Tools Developer:** copy `build\HelloGain_artefacts\Release\AAX\HelloGain.aaxplugin` (a folder) to `C:\Program Files\Common Files\Avid\Audio\Plug-Ins`. Windows asks for administrator permission. Regular Pro Tools won't load it, because it is unsigned.
+- **Without Pro Tools:** run `build\HelloGain\HelloGain_artefacts\Release\Standalone\HelloGain.exe`. It mutes its input at first to prevent feedback, so use headphones before you unmute it.
+- **In Pro Tools Developer:** copy `build\HelloGain\HelloGain_artefacts\Release\AAX\HelloGain.aaxplugin` (a folder) to `C:\Program Files\Common Files\Avid\Audio\Plug-Ins`. Windows asks for administrator permission. Regular Pro Tools won't load it, because it is unsigned.
 
 ## Share it
 
@@ -38,9 +38,13 @@ Testers follow [INSTALL.md](INSTALL.md).
 
 ## Where things are
 
-- `Source/PluginProcessor.cpp`: the audio code and the Gain parameter
-- `Source/PluginEditor.cpp`: the window and knob
-- `Tests/AudioTests.cpp`: the audio test
+Each plugin lives in its own folder and shares the JUCE 9.0.7 setup from the root `CMakeLists.txt`:
+
+- `CMakeLists.txt`: shared JUCE 9.0.7 setup and list of plugin folders
+- `HelloGain/CMakeLists.txt`: HelloGain plugin definition and test target
+- `HelloGain/Source/PluginProcessor.cpp`: the audio code and the Gain parameter
+- `HelloGain/Source/PluginEditor.cpp`: the window and knob
+- `HelloGain/Tests/AudioTests.cpp`: the audio test
 
 ## License
 
