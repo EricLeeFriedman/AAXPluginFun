@@ -15,7 +15,7 @@ FetchContent_Declare(JUCE
 FetchContent_MakeAvailable(JUCE)
 
 set(HELLOGAIN_FORMATS VST3 Standalone)
-if(WIN32 OR APPLE)
+if(APPLE)
     list(APPEND HELLOGAIN_FORMATS AAX)
 endif()
 
@@ -28,7 +28,7 @@ juce_add_plugin(HelloGain
     FORMATS ${HELLOGAIN_FORMATS}
     PRODUCT_NAME "HelloGain"
     MICROPHONE_PERMISSION_ENABLED TRUE # The Mac standalone app can't hear any input without this.
-    MICROPHONE_PERMISSION_TEXT "HelloGain plays your audio input back through its volume knob."
+    MICROPHONE_PERMISSION_TEXT "HelloGain plays your audio input back through its gain and delay controls."
     VST3_CATEGORIES Fx Tools)
 
 target_sources(HelloGain PRIVATE
