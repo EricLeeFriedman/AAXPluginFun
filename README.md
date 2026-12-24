@@ -15,7 +15,7 @@ Use `build.cmd Debug` for a build you can step through.
 
 ## Share it
 
-GitHub builds and tests the Windows version on every push to `main`. To build both Mac and Windows and publish them on the Releases page, push a version tag:
+GitHub builds and tests the Windows version on every push to `main`. To build both Mac and Windows and publish them on the Releases page, push a version tag, or create a release with a new `v` tag on that page:
 
 ```
 git tag v0.1.0

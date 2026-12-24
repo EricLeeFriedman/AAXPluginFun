@@ -88,8 +88,10 @@ jobs:
       - name: Publish the downloads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" dist/*.zip
-          --repo "$GITHUB_REPOSITORY"
-          --title "HelloGain $GITHUB_REF_NAME"
-          --notes "Unsigned test build for Pro Tools Developer. Regular Pro Tools won't load it. INSTALL.md in the zip has the install steps."
+          GH_REPO: ${{ github.repository }}
+          NOTES: Unsigned test build for Pro Tools Developer. Regular Pro Tools won't load it. INSTALL.md in the zip has the install steps.
+        run: |
+          # The release already exists if the tag was made on GitHub's Releases page.
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --title "HelloGain $GITHUB_REF_NAME" --notes "$NOTES"
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
